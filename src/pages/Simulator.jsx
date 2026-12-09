@@ -284,4 +284,376 @@ function Simulator() {
   return (
     <div style={page}>
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
-        <div style={{ display:
+                <div style={{ maxWidth: 900, margin: '0 auto' }}>
+          <header
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 16,
+              marginBottom: 24
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <MessageSquare color="#f97316" />
+                <span style={{ color: '#94a3b8', fontSize: 13 }}>
+                  SIMULADOR DE ATENDIMENTO
+                </span>
+              </div>
+              <h1 style={{ margin: '10px 0 4px', fontSize: 28 }}>
+                Treine suas vendas
+              </h1>
+              <p style={{ margin: 0, color: '#94a3b8' }}>
+                Pratique situações reais e desenvolva sua comunicação.
+              </p>
+            </div>
+
+            <div style={{ textAlign: 'right', ...card }}>
+              <Star size={18} color="#fbbf24" />
+              <div style={{ marginTop: 6, fontSize: 13, color: '#94a3b8' }}>
+                Pontuação
+              </div>
+              <strong style={{ fontSize: 22 }}>{currentScore}</strong>
+            </div>
+          </header>
+
+          <nav
+            aria-label="Níveis do simulador"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+              gap: 10,
+              marginBottom: 18
+            }}
+          >
+            {levels.map((item, index) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => changeLevel(index)}
+                style={{
+                  ...card,
+                  color: levelIndex === index ? '#fff' : '#94a3b8',
+                  borderColor: levelIndex === index ? item.color : '#26344f',
+                  cursor: 'pointer',
+                  textAlign: 'left'
+                }}
+              >
+                <span
+                  style={{
+                    display: 'inline-block',
+                    width: 9,
+                    height: 9,
+                    borderRadius: '50%',
+                    background: item.color,
+                    marginRight: 8
+                  }}
+                />
+                {item.name}
+              </button>
+            ))}
+          </nav>
+
+          <section style={card}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                gap: 12,
+                alignItems: 'center',
+                marginBottom: 10
+              }}
+            >
+              <strong style={{ color: level.color }}>{level.name}</strong>
+              <span style={{ color: '#94a3b8', fontSize: 14 }}>
+                {completed ? 'Nível concluído' : `Desafio ${questionIndex + 1} de 25`}
+              </span>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-label="Progresso do nível"
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              style={{
+                height: 8,
+                background: '#26344f',
+                borderRadius: 99,
+                overflow: 'hidden',
+                marginBottom: 24
+              }}
+            >
+              <div
+                style={{
+                  width: `${progress}%`,
+                  height: '100%',
+                  background: level.color,
+                  transition: 'width 200ms ease'
+                }}
+              />
+            </div>
+
+            {completed ? (
+              <div style={{ textAlign: 'center', padding: '22px 8px' }}>
+                <Trophy size={48} color="#fbbf24" />
+                <h2>Parabéns! Você concluiu este nível.</h2>
+                <p style={{ color: '#cbd5e1' }}>
+                  Sua pontuação neste nível foi de {currentScore} pontos.
+                </p>
+                <button type="button" style={button} onClick={restartLevel}>
+                  <RotateCcw
+                    size={16}
+                    style={{ verticalAlign: 'middle', marginRight: 8 }}
+                  />
+                  Refazer nível
+                </button>
+              </div>
+            ) : (
+              <>
+                <div style={{ marginBottom: 20 }}>
+                  <span style={{ color: '#94a3b8', fontSize: 13 }}>
+                    SITUAÇÃO
+                  </span>
+                  <h2 style={{ margin: '10px 0 12px', fontSize: 22 }}>
+                    {question[0]}
+                  </h2>
+
+                  <div
+                    style={{
+                      background: '#0b1020',
+                      borderLeft: `4px solid ${level.color}`,
+                      borderRadius: 10,
+                      padding: 16,
+                      lineHeight: 1.6
+                    }}
+                  >
+                    <UserRound
+                      size={18}
+                      color={level.color}
+                      style={{ verticalAlign: 'middle', marginRight: 8 }}
+                    />
+                    {question[1]}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    color: '#cbd5e1',
+                    background: '#17243b',
+                    borderRadius: 10,
+                    padding: 14,
+                    marginBottom: 20
+                  }}
+                >
+                  <Target
+                    size={18}
+                    color="#38bdf8"
+                    style={{ verticalAlign: 'middle', marginRight: 8 }}
+                  />
+                  <strong>Objetivo:</strong> {question[2]}
+                </div>
+
+                {isBeginner ? (
+                  <div>
+                    <h3 style={{ marginBottom: 12 }}>Como você responderia?</h3>
+
+                    <div style={{ display: 'grid', gap: 10 }}>
+                      {beginnerAnswers.map((answer, index) => (
+                        <button
+                          key={answer.text}
+                          type="button"
+                          onClick={() => chooseAnswer(index)}
+                          disabled={selected !== null}
+                          style={{
+                            ...card,
+                            width: '100%',
+                            color: '#f8fafc',
+                            textAlign: 'left',
+                            cursor: selected === null ? 'pointer' : 'default',
+                            borderColor:
+                              selected === index ? level.color : '#26344f',
+                            background:
+                              selected === index ? '#17243b' : '#111b31',
+                            lineHeight: 1.5
+                          }}
+                        >
+                          {answer.text}
+                        </button>
+                      ))}
+                    </div>
+
+                    {beginnerAnswer && (
+                      <div
+                        role="status"
+                        style={{
+                          marginTop: 16,
+                          padding: 16,
+                          borderRadius: 10,
+                          background: '#17243b'
+                        }}
+                      >
+                        <div style={{ marginBottom: 8 }}>
+                          {beginnerAnswer.points >= 7 ? (
+                            <CheckCircle2
+                              size={18}
+                              color="#22c55e"
+                              style={{
+                                verticalAlign: 'middle',
+                                marginRight: 8
+                              }}
+                            />
+                          ) : (
+                            <AlertCircle
+                              size={18}
+                              color="#fbbf24"
+                              style={{
+                                verticalAlign: 'middle',
+                                marginRight: 8
+                              }}
+                            />
+                          )}
+                          <strong>{beginnerAnswer.points} pontos</strong>
+                        </div>
+                        <p style={{ margin: 0, color: '#cbd5e1' }}>
+                          {beginnerAnswer.feedback}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div>
+                    <label
+                      htmlFor="simulator-response"
+                      style={{
+                        display: 'block',
+                        marginBottom: 10,
+                        fontWeight: 700
+                      }}
+                    >
+                      Escreva sua resposta
+                    </label>
+
+                    <textarea
+                      id="simulator-response"
+                      value={response}
+                      onChange={event => setResponse(event.target.value)}
+                      disabled={result !== null}
+                      placeholder="Digite como você atenderia esse cliente..."
+                      rows={5}
+                      style={{
+                        display: 'block',
+                        boxSizing: 'border-box',
+                        width: '100%',
+                        resize: 'vertical',
+                        padding: 14,
+                        borderRadius: 10,
+                        border: '1px solid #26344f',
+                        background: '#0b1020',
+                        color: '#f8fafc',
+                        font: 'inherit',
+                        lineHeight: 1.5
+                      }}
+                    />
+
+                    {!result && (
+                      <button
+                        type="button"
+                        onClick={submitResponse}
+                        disabled={!response.trim()}
+                        style={{
+                          ...button,
+                          marginTop: 12,
+                          opacity: response.trim() ? 1 : 0.55,
+                          cursor: response.trim() ? 'pointer' : 'not-allowed'
+                        }}
+                      >
+                        <Send
+                          size={16}
+                          style={{
+                            verticalAlign: 'middle',
+                            marginRight: 8
+                          }}
+                        />
+                        Avaliar resposta
+                      </button>
+                    )}
+
+                    {result && (
+                      <div
+                        role="status"
+                        style={{
+                          marginTop: 18,
+                          padding: 16,
+                          borderRadius: 10,
+                          background: '#17243b'
+                        }}
+                      >
+                        <strong style={{ fontSize: 20 }}>
+                          Avaliação: {result.score}/10
+                        </strong>
+
+                        <ul style={{ paddingLeft: 22, lineHeight: 1.6 }}>
+                          {result.suggestions.map(suggestion => (
+                            <li key={suggestion}>{suggestion}</li>
+                          ))}
+                        </ul>
+
+                        <p
+                          style={{
+                            marginBottom: 0,
+                            color: '#94a3b8',
+                            fontSize: 13
+                          }}
+                        >
+                          {result.message}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {answered && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'flex-end',
+                      marginTop: 20
+                    }}
+                  >
+                    <button type="button" style={button} onClick={nextQuestion}>
+                      {questionIndex === 24
+                        ? 'Concluir nível'
+                        : 'Próximo desafio'}
+                      <ArrowRight
+                        size={17}
+                        style={{
+                          verticalAlign: 'middle',
+                          marginLeft: 8
+                        }}
+                      />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+
+          <p
+            style={{
+              color: '#64748b',
+              fontSize: 13,
+              textAlign: 'center',
+              marginTop: 18
+            }}
+          >
+            As avaliações são demonstrativas e não substituem orientação profissional.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Simulator
