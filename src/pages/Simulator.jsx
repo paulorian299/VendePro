@@ -657,3 +657,94 @@ function Simulator() {
 }
 
 export default Simulator
+
+function avaliarRespostaVendePro(resposta, objetivo) {
+  const texto = resposta.trim().toLowerCase()
+
+  if (!texto) {
+    return {
+      score: 0,
+      message: 'Você ainda não respondeu.',
+      strengths: [],
+      improvements: ['Escreva uma resposta para iniciar sua avaliação.'],
+      suggestions: ['Leia a situação do cliente e tente responder com suas próprias palavras.'],
+      example: 'Olá! Como posso ajudar você hoje?'
+    }
+  }
+
+  let score = 0
+  const strengths = []
+  const improvements = []
+  const suggestions = []
+
+  const criterios = [
+    {
+      palavras: ['bom dia', 'boa tarde', 'boa noite', 'olá', 'oi', 'bem-vindo'],
+      pontos: 2,
+      forte: 'Demonstrou cordialidade na abordagem.',
+      melhorar: 'Procure começar a conversa com uma saudação acolhedora.',
+      sugestao: 'Cumprimente o cliente de maneira natural e educada.'
+    },
+    {
+      palavras: ['entendo', 'compreendo', 'imagino', 'claro', 'entendi'],
+      pontos: 2,
+      forte: 'Demonstrou atenção e empatia.',
+      melhorar: 'Demonstre que compreendeu a necessidade do cliente.',
+      sugestao: 'Use frases como: “Entendo o que você precisa”.'
+    },
+    {
+      palavras: ['posso ajudar', 'qual', 'como', 'gostaria', 'precisa'],
+      pontos: 2,
+      forte: 'Buscou entender a necessidade do cliente.',
+      melhorar: 'Faça perguntas para compreender melhor o que o cliente procura.',
+      sugestao: 'Faça uma pergunta aberta antes de apresentar uma solução.'
+    },
+    {
+      palavras: ['por favor', 'obrigado', 'obrigada', 'à disposição'],
+      pontos: 2,
+      forte: 'Utilizou linguagem respeitosa e profissional.',
+      melhorar: 'Mantenha uma comunicação educada durante todo o atendimento.',
+      sugestao: 'Finalize com cordialidade e deixe o cliente à vontade.'
+    },
+    {
+      palavras: ['posso verificar', 'vou verificar', 'farmacêutico', 'responsável', 'confirmar'],
+      pontos: 2,
+      forte: 'Demonstrou responsabilidade ao buscar informações corretas.',
+      melhorar: 'Evite afirmar algo sem ter certeza.',
+      sugestao: 'Quando houver dúvida, confirme a informação com o profissional responsável.'
+    }
+  ]
+
+  criterios.forEach((criterio) => {
+    const encontrou = criterio.palavras.some((palavra) =>
+      texto.includes(palavra)
+    )
+
+    if (encontrou) {
+      score += criterio.pontos
+      strengths.push(criterio.forte)
+    } else {
+      improvements.push(criterio.melhorar)
+      suggestions.push(criterio.sugestao)
+    }
+  })
+
+  if (texto.length < 35) {
+    score = Math.min(score, 5)
+    improvements.push('Sua resposta ficou muito curta.')
+    suggestions.push('Desenvolva melhor sua explicação, demonstrando atenção ao cliente.')
+  }
+
+  return {
+    score: Math.min(score, 10),
+    message: score >= 8
+      ? 'Muito bem! Você demonstrou boas habilidades de atendimento.'
+      : score >= 5
+        ? 'Bom começo! Existem pontos importantes que você pode desenvolver.'
+        : 'Continue praticando. Cada atendimento é uma oportunidade de evoluir.',
+    strengths,
+    improvements,
+    suggestions,
+    example: 'Olá! Entendo o que você precisa. Posso fazer algumas perguntas para compreender melhor sua necessidade e, se necessário, confirmar as informações com o profissional responsável?'
+  }
+}
