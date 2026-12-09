@@ -226,16 +226,52 @@ function Simulator() {
     }))
   }
 
-  function nextQuestion() {
-    if (questionIndex === 24) {
-      setFinished(prev => ({ ...prev, [levelIndex]: true }))
-      return
+ 
+function nextQuestion() {
+  if (questionIndex === 24) {
+    const finalScore = Math.round((currentScore / 25) * 10) / 10
+
+    const newResult = {
+      id: `${Date.now()}-${levelIndex}`,
+      title: `Nível ${level.name}`,
+      level: level.name,
+      score: finalScore,
+      totalPoints: currentScore,
+      date: new Date().toISOString(),
+      challenges: 25
     }
-    setQuestionIndex(index => index + 1)
-    setSelected(null)
-    setResponse('')
-    setResult(null)
+
+    let previousResults = []
+
+    try {
+      previousResults = JSON.parse(
+        localStorage.getItem('vendepro_results') || '[]'
+      )
+    } catch {
+      previousResults = []
+    }
+
+    const updatedResults = [...previousResults, newResult]
+
+    localStorage.setItem(
+      'vendepro_results',
+      JSON.stringify(updatedResults)
+    )
+
+    window.dispatchEvent(
+      new Event('vendepro_results_updated')
+    )
+
+    setFinished(prev => ({ ...prev, [levelIndex]: true }))
+    return
   }
+
+  setQuestionIndex(index => index + 1)
+  setSelected(null)
+  setResponse('')
+  setResult(null)
+}
+
 
   function changeLevel(index) {
     setLevelIndex(index)
