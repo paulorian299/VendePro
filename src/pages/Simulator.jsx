@@ -125,28 +125,62 @@ const levels = [
   { name: 'Especialista', color: '#f97316', questions: expert }
 ]
 
+
 const beginnerAnswers = [
   {
-    text: 'Vou entender melhor o que você precisa e verificar as informações para ajudar com segurança.',
+    text: 'Antes de indicar qualquer produto, quero compreender melhor sua necessidade e conferir as informações disponíveis.',
     points: 10,
-    feedback: 'Excelente! Você demonstrou escuta, iniciativa e responsabilidade.'
+    feedback: 'Excelente! Você demonstrou escuta ativa, responsabilidade e preocupação em oferecer uma solução adequada.'
   },
   {
-    text: 'Vou escolher qualquer opção para resolver isso rapidamente.',
-    points: 0,
-    feedback: 'Evite decidir pelo cliente sem compreender sua necessidade.'
-  },
-  {
-    text: 'Não sei. Você precisa procurar outra pessoa.',
+    text: 'Pelo que você contou, já consigo imaginar algumas opções. Vou indicar aquela que costuma ter maior procura.',
     points: 3,
-    feedback: 'Mesmo quando não souber, você pode procurar quem tenha a informação correta.'
+    feedback: 'Cuidado! A popularidade de um produto não significa que ele seja o mais adequado para aquele cliente.'
   },
   {
-    text: 'Vou tentar convencer você a levar o produto mais caro.',
+    text: 'Para agilizar seu atendimento, vou apresentar algumas opções e você escolhe aquela que considerar mais interessante.',
+    points: 5,
+    feedback: 'Você demonstrou iniciativa, mas precisa investigar melhor a necessidade antes de transferir a decisão ao cliente.'
+  },
+  {
+    text: 'Vou verificar as características dos produtos e confirmar qual deles atende melhor ao que você procura.',
+    points: 10,
+    feedback: 'Muito bem! Você demonstrou iniciativa e compromisso com uma orientação correta.'
+  },
+  {
+    text: 'Acredito que a opção mais completa seja a melhor escolha, pois oferece mais benefícios pelo investimento.',
+    points: 2,
+    feedback: 'Nem sempre a opção mais completa é a mais adequada. Primeiro identifique o que realmente importa para o cliente.'
+  },
+  {
+    text: 'Se você ainda não sabe exatamente o que procura, podemos começar pelo produto que está em promoção.',
     points: 0,
-    feedback: 'O foco deve ser a necessidade do cliente, não o preço mais alto.'
+    feedback: 'Evite direcionar o cliente pela promoção antes de entender sua necessidade.'
+  },
+  {
+    text: 'Vou confirmar essa informação com um colega mais experiente antes de apresentar uma recomendação.',
+    points: 10,
+    feedback: 'Excelente! Reconhecer seus limites e buscar informações confiáveis demonstra profissionalismo.'
+  },
+  {
+    text: 'Posso apresentar uma alternativa semelhante e explicar as diferenças para facilitar sua decisão.',
+    points: 8,
+    feedback: 'Boa iniciativa! Comparar alternativas é positivo, desde que você primeiro compreenda o que o cliente precisa.'
   }
 ]
+
+// Embaralhamento automático das respostas
+const shuffleBeginnerAnswers = (answers) => {
+  const shuffled = [...answers]
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+
+  return shuffled
+}
+
 
 function evaluateDemo(value) {
   const text = value.trim().toLowerCase()
