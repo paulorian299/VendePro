@@ -748,3 +748,21 @@ function avaliarRespostaVendePro(resposta, objetivo) {
     example: 'Olá! Entendo o que você precisa. Posso fazer algumas perguntas para compreender melhor sua necessidade e, se necessário, confirmar as informações com o profissional responsável?'
   }
 }
+
+// Conecta a nova avaliação ao simulador existente
+evaluateDemo = function (resposta) {
+  const avaliacao = avaliarRespostaVendePro(resposta, '')
+
+  return {
+    score: avaliacao.score,
+
+    suggestions: [
+      ...avaliacao.strengths.map(item => `✅ Ponto forte: ${item}`),
+      ...avaliacao.improvements.map(item => `📌 A melhorar: ${item}`),
+      ...avaliacao.suggestions.map(item => `💡 Sugestão: ${item}`),
+      `🗣️ Exemplo de resposta: ${avaliacao.example}`
+    ],
+
+    message: avaliacao.message
+  }
+}
