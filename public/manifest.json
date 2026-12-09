@@ -1,0 +1,13 @@
+
+{
+  "name": "VendePro - Academia de Vendas",
+  "short_name": "VendePro",
+  "description": "Treinamento profissional de vendas com inteligência artificial.",
+  "start_url": "/VendePro/",
+  "scope": "/VendePro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": []
+}
