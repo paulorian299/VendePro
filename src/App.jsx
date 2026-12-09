@@ -53,6 +53,25 @@ function App() {
     localStorage.setItem('vendepro_results', JSON.stringify(results))
   }, [results])
 
+  // Atualiza o histórico quando o simulador conclui um nível
+  useEffect(() => {
+    function updateResults() {
+      setResults(readStorage('vendepro_results', []))
+    }
+
+    window.addEventListener(
+      'vendepro_results_updated',
+      updateResults
+    )
+
+    return () => {
+      window.removeEventListener(
+        'vendepro_results_updated',
+        updateResults
+      )
+    }
+  }, [])
+
   const navigation = [
     { name: 'Início', icon: LayoutDashboard },
     { name: 'Treinamentos', icon: GraduationCap },
@@ -290,7 +309,7 @@ function App() {
             ) : (
               <div className="training-grid">
                 {[...results].reverse().map((item, index) => (
-                  <article className="training-card" key={index}>
+                  <article className="training-card" key={item.id || index}>
                     <div className="training-icon">
                       <Trophy size={25} />
                     </div>
